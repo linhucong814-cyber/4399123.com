@@ -191,7 +191,8 @@ describe("作品详情", () => {
     });
     expect(wrapper.get('[data-testid="work-original-link"]').attributes("href")).toBe("https://victorzakharov.github.io/neonplex/");
     expect(wrapper.get('.share-card-actions a[href="/play/neonplex/"]').text()).toBe("打开中文版");
-    expect(wrapper.text()).toContain("英文原版");
+    expect(wrapper.text()).toContain("原版");
+    expect(wrapper.text()).not.toContain("英文原版");
     await wrapper.get(".work-preview-start").trigger("click");
     const frame = wrapper.get("iframe");
     expect(frame.attributes("src")).toBe("/play/neonplex/");

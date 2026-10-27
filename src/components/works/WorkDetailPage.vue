@@ -45,7 +45,7 @@
         <strong v-else>{{ credit.license }}</strong>
         <span v-if="playUrl" class="work-credit-note">
           本站提供汉化的中文版（按 {{ credit.license }} 协议修改再分发，保留原作者署名），在隔离沙箱中运行。
-          <a :href="work.projectUrl" target="_blank" rel="noopener noreferrer" data-testid="work-original-link">英文原版</a>
+          <a :href="work.projectUrl" target="_blank" rel="noopener noreferrer" data-testid="work-original-link">原版</a>
         </span>
         <span v-else class="work-credit-note">本站仅收录展示，作品运行在原作者的站点上。</span>
       </p>
@@ -98,7 +98,7 @@
           <div class="share-card-actions">
             <template v-if="playUrl">
               <a :href="playUrl" target="_blank" rel="noopener noreferrer">打开中文版</a>
-              <a :href="work.projectUrl" target="_blank" rel="noopener noreferrer">英文原版</a>
+              <a :href="work.projectUrl" target="_blank" rel="noopener noreferrer">原版</a>
             </template>
             <a v-else :href="work.projectUrl" target="_blank" rel="noopener noreferrer">打开项目</a>
             <a v-if="work.sourceUrl" :href="work.sourceUrl" target="_blank" rel="noopener noreferrer">查看源码</a>
@@ -170,7 +170,7 @@ const avatarStyle = computed(() => {
   return { "--avatar-bg": AVATAR_COLORS[hash % AVATAR_COLORS.length] };
 });
 // Third-party games with a self-hosted Chinese copy (/play/<slug>/) preview that copy; the
-// original English demo stays in projectUrl and is linked as 英文原版.
+// original English demo stays in projectUrl and is linked as 原版.
 const playUrl = computed(() => {
   const url = String(work.value?.isThirdParty ? work.value.credit?.playUrl || "" : "");
   return /^\/play\/[a-z0-9-]+\/$/.test(url) ? url : "";
