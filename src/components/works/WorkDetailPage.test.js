@@ -199,6 +199,21 @@ describe("作品详情", () => {
     expect(frame.attributes("sandbox")).not.toContain("allow-same-origin");
   });
 
+  it("states the work's own licence in the Chinese-version note (not always MIT)", async () => {
+    await open({
+      ...baseWork,
+      slug: "neon-life",
+      isThirdParty: true,
+      projectUrl: "https://atoomnetmarc.github.io/game-of-life-tron-style/",
+      sourceUrl: "https://github.com/atoomnetmarc/game-of-life-tron-style",
+      author: { id: 1, name: "atoomnetmarc" },
+      credit: { authorUrl: "https://github.com/atoomnetmarc", license: "Apache-2.0", originPostUrl: "", playUrl: "/play/neon-life/" },
+    });
+    const note = wrapper.get('[data-testid="work-credit"] .work-credit-note').text();
+    expect(note).toContain("按 Apache-2.0 协议修改再分发");
+    expect(note).not.toContain("MIT");
+  });
+
   it("ignores a playUrl that is not a /play/<slug>/ path", async () => {
     await open({
       ...baseWork,

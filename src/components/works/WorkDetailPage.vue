@@ -44,7 +44,7 @@
         <a v-if="work.sourceUrl" :href="work.sourceUrl" target="_blank" rel="noopener noreferrer">{{ credit.license }}</a>
         <strong v-else>{{ credit.license }}</strong>
         <span v-if="playUrl" class="work-credit-note">
-          本站提供汉化的中文版（按 MIT 协议修改再分发，保留原作者署名），在隔离沙箱中运行。
+          本站提供汉化的中文版（按 {{ credit.license }} 协议修改再分发，保留原作者署名），在隔离沙箱中运行。
           <a :href="work.projectUrl" target="_blank" rel="noopener noreferrer" data-testid="work-original-link">英文原版</a>
         </span>
         <span v-else class="work-credit-note">本站仅收录展示，作品运行在原作者的站点上。</span>
