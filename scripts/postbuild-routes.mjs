@@ -13,7 +13,7 @@ const items = await readContent(root);
 function metaHtml({ title, description, url, image, type = "website", jsonLd, includeSiteName = true }) {
   const fullTitle = title === "4399123" || !includeSiteName ? title : `${title} | 4399123`;
   const canonical = absoluteUrl(url);
-  const socialImage = absoluteUrl(image || "/assets/brand/4399123-og.png");
+  const socialImage = absoluteUrl(image || "/assets/brand/4399123-share-20261029.png");
   return [
     `<title>${escapeHtml(fullTitle)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,

@@ -1,5 +1,37 @@
 // Generated artwork is versioned separately from user-uploaded covers.
 export const workArtwork = {
+  "echo-splitter": {
+    "icon": "/assets/works/art-20261027/echo-splitter-icon.webp",
+    "cover": "/assets/works/covers-20261029/echo-splitter.webp"
+  },
+  "procedural-animals": {
+    "icon": "/assets/works/art-20261027/procedural-animals-icon.webp",
+    "cover": "/assets/works/covers-20261029/procedural-animals.webp"
+  },
+  "casa-de-gemas": {
+    "icon": "/assets/works/art-20261027/casa-de-gemas-icon.webp",
+    "cover": "/assets/works/covers-20261029/casa-de-gemas.webp"
+  },
+  "antventure": {
+    "icon": "/assets/works/art-20261027/antventure-icon.webp",
+    "cover": "/assets/works/covers-20261029/antventure.webp"
+  },
+  "arena-sports": {
+    "icon": "/assets/works/art-20261027/arena-sports-icon.webp",
+    "cover": "/assets/works/covers-20261029/arena-sports.webp"
+  },
+  "isle-of-seasons": {
+    "icon": "/assets/works/art-20261027/isle-of-seasons-icon.webp",
+    "cover": "/assets/works/covers-20261029/isle-of-seasons.webp"
+  },
+  "naituan": {
+    "icon": "/assets/works/art-20261027/naituan-icon.webp",
+    "cover": "/assets/works/covers-20261029/naituan.webp"
+  },
+  "crayon-contraptions": {
+    "icon": "/assets/works/art-20261027/crayon-contraptions-icon.webp",
+    "cover": "/assets/works/covers-20261029/crayon-contraptions.webp"
+  },
   "orbital-watch": {
     "icon": "/assets/works/art-20261016b/orbital-watch-icon.webp",
     "cover": "/assets/works/covers-20261017/orbital-watch.webp"

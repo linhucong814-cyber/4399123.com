@@ -314,6 +314,7 @@ watchEffect(() => {
   if (!isBlogRoute.value && !isLoginRoute.value && !isRegisterRoute.value && !isPasswordResetRequestRoute.value && !isPasswordResetConfirmRoute.value && !isVerifyEmailRoute.value && !isAccountRoute.value && !isAccountSettingsRoute.value && !isAdminRoute.value && !isAdminUsersRoute.value && !isAdminContentRoute.value && !isAdminAuditLogRoute.value && !isAdminVibeCodingSubmissionsRoute.value && !isDocsRoute.value && !isHelpRoute.value && !isUserProfileRoute.value && !isCommunityRoute.value && !isVibeCodingShowcaseRoute.value && !isWorksRoute.value && !isWorkDetailRoute.value && !isVibeCodingShareRoute.value) {
     setPageSeo({
       title: "404",
+      noindex: true,
       description: "4399123 暂时没有找到这个入口。",
       path: currentPath.value,
     });

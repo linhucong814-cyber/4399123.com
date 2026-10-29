@@ -126,6 +126,7 @@
         </div>
 
         <div class="site-nav-actions">
+          <ShareButton v-if="isShareablePath(currentPath)" :key="currentPath" />
           <a v-if="!user" class="site-nav-login" :href="loginHref">登入</a>
           <div
             v-else
@@ -180,6 +181,7 @@
       </div>
 
       <div class="site-nav-mobile-actions">
+        <ShareButton v-if="isShareablePath(currentPath)" :key="currentPath" />
         <button
           ref="mobileMenuTrigger"
           class="site-nav-mobile-trigger"
@@ -336,6 +338,8 @@
 </template>
 
 <script setup>
+import ShareButton from "./ShareButton.vue";
+import { isShareablePath } from "../utils/share";
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { authState, refreshAuth } from "../services/authState";
 

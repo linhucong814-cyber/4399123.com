@@ -1,8 +1,9 @@
+import { isShareablePath } from "./share";
 const siteUrl = "https://4399123.com";
 const siteName = "4399123";
 const defaultDescription =
   "4399123 是一个为「创造想法」而生的 Vibe Coding 社区：把 AI 与 Vibe Coding 的想法做成可直接点击的作品，在作品、博客与社区讨论之间持续迭代。";
-const defaultImage = `${siteUrl}/assets/brand/4399123-og.png`;
+const defaultImage = `${siteUrl}/assets/brand/4399123-share-20261029.png`;
 
 export function setPageSeo({
   title = siteName,
@@ -10,13 +11,28 @@ export function setPageSeo({
   path = window.location.pathname,
   image = defaultImage,
   type = "website",
+  noindex = !isShareablePath(path),
   jsonLd,
   includeSiteName = true,
 } = {}) {
   const fullTitle = title === siteName || !includeSiteName ? title : `${title} | ${siteName}`;
-  const canonical = new URL(path, siteUrl).toString();
+  const canonicalUrl = new URL(path, siteUrl);
+  canonicalUrl.search = "";
+  canonicalUrl.hash = "";
+  const canonical = canonicalUrl.toString();
 
   document.title = fullTitle;
+  setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
+  setMeta("property", "og:image:alt", fullTitle);
+  setMeta("name", "twitter:image:alt", fullTitle);
+  for (const key of ["og:image:width", "og:image:height", "og:image:type"]) {
+    document.head.querySelector(`meta[property="${key}"]`)?.remove();
+  }
+  if (absoluteUrl(image) === defaultImage) {
+    setMeta("property", "og:image:width", "1730");
+    setMeta("property", "og:image:height", "909");
+    setMeta("property", "og:image:type", "image/png");
+  }
   setMeta("name", "description", description);
   setMeta("property", "og:site_name", siteName);
   setMeta("property", "og:locale", "zh_CN");
@@ -83,7 +99,7 @@ function setCanonical(href) {
 }
 
 function setJsonLd(data) {
-  let element = document.head.querySelector('script[data-schema="page"]');
+  let element = document.head.querySelector('script[data-schema="page"], script[type="application/ld+json"]');
   if (!element) {
     element = document.createElement("script");
     element.type = "application/ld+json";

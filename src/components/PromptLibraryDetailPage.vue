@@ -120,6 +120,7 @@ async function loadDetail() {
       setPageSeo({
         title: detail.value.title,
         description: detail.value.summary,
+        image: detail.value.images?.[0]?.url || undefined,
         path: `/vibe-coding/prompt-library/${detail.value.id}`,
       });
       await loadComments();

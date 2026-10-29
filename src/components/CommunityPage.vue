@@ -965,24 +965,15 @@ const replySummaryText = computed(() => {
   return `共 ${total} 条回复 · ${mainCount} 条主评论`;
 });
 
-setPageSeo({
-  title: "社区",
-  description: "4399123 社区：围绕 Vibe Coding、AI 工具、作品展示、需求反馈和站点建设的轻量讨论区。",
-  path: "/community",
-  jsonLd: {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "4399123 社区",
-    description: "围绕 Vibe Coding、AI 工具、作品展示、需求反馈和站点建设的轻量讨论区。",
-    url: "https://4399123.com/community",
-    inLanguage: "zh-CN",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "4399123",
-      url: "https://4399123.com",
-    },
-  },
-});
+watch(selectedPost, (post) => {
+  setPageSeo({
+    title: post?.title || "社区",
+    description: post?.body?.slice(0, 180) || "围绕 Vibe Coding、AI 工具与作品创作的社区讨论。",
+    path: post ? `/community/posts/${post.id}` : (props.postId ? `/community/posts/${props.postId}` : "/community"),
+    image: post?.attachments?.find((item) => item.type === "image")?.url || undefined,
+    type: post ? "article" : "website",
+  });
+}, { immediate: true });
 
 function syncRouteStateFromLocation() {
   const normalizedUrl = normalizeCommunityHomeUrl(window.location.href);

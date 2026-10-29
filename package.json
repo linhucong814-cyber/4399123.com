@@ -2,7 +2,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "prebuild": "node scripts/generate-static.mjs",
-    "build": "vite build && node scripts/postbuild-routes.mjs",
+    "build": "vite build && node scripts/postbuild-routes.mjs && node scripts/finalize-seo.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run"
   },
