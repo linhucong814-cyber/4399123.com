@@ -107,6 +107,7 @@ import { loginUser, registerUser, sendRegisterCode } from "../../services/auth";
 import { useCooldown } from "../../utils/useCooldown";
 import { setPageSeo } from "../../utils/seo";
 import { USERNAME_HELP, USERNAME_RE, normalizeUsername } from "../../utils/accountProfile";
+import { safeNextPath } from "../../utils/safeNextPath";
 
 const CODE_RE = /^\d{6}$/;
 
@@ -136,8 +137,7 @@ const form = reactive({
 });
 const redirectTarget = computed(() => {
   const next = new URLSearchParams(window.location.search).get("next") || "";
-  if (!next.startsWith("/") || next.startsWith("//")) return "/account";
-  return next;
+  return safeNextPath(next, window.location.origin);
 });
 const switchAuthHref = computed(() => {
   const base = isRegister.value ? "/login" : "/register";

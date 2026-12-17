@@ -23,6 +23,15 @@
           .replace(/"/g, "&quot;");
       }
 
+      function httpsSource(value) {
+        try {
+          const url = new URL(String(value || ""));
+          return url.protocol === "https:" ? url.href : "";
+        } catch {
+          return "";
+        }
+      }
+
       function matchesQuery(day, query) {
         if (!query) return true;
         const hay = [
@@ -58,8 +67,9 @@
                 return text.includes(query) || (day.trends || []).join("\n").toLowerCase().includes(query);
               })
               .map((item) => {
-                const source = item.source
-                  ? '<a class="source" href="' + escapeHtml(item.source) + '" target="_blank" rel="noopener noreferrer">来源</a>'
+                const sourceUrl = httpsSource(item.source);
+                const source = sourceUrl
+                  ? '<a class="source" href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer">来源</a>'
                   : "";
                 return (
                   '<article class="item">' +

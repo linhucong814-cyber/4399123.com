@@ -1469,36 +1469,53 @@ function renderStatsTree(stats, currentTitle, recorded) {
   if (!statsSummary || !statsTree || !statsNotice) return;
 
   const total = stats?.total || 0;
-  const personas = stats?.personas || [];
-  statsSummary.innerHTML = `
-    <span class="meta-pill">有效样本 ${total}</span>
-    <span class="meta-pill">统计门槛 33 秒</span>
-  `;
+  const personas = Array.isArray(stats?.personas) ? stats.personas : [];
+  statsSummary.replaceChildren();
+  for (const label of [`有效样本 ${total}`, "统计门槛 33 秒"]) {
+    const pill = document.createElement("span");
+    pill.className = "meta-pill";
+    pill.textContent = label;
+    statsSummary.appendChild(pill);
+  }
 
+  statsTree.replaceChildren();
   if (!personas.length) {
-    statsTree.innerHTML = `
-      <div class="stats-empty">还没有可计入统计的结果。完整答完且用时不少于 33 秒后，会出现在这里。</div>
-    `;
+    const empty = document.createElement("div");
+    empty.className = "stats-empty";
+    empty.textContent = "还没有可计入统计的结果。完整答完且用时不少于 33 秒后，会出现在这里。";
+    statsTree.appendChild(empty);
   } else {
-    statsTree.innerHTML = `
-      <div class="stats-root">本站人格统计</div>
-      ${personas
-        .map(
-          (item) => `
-            <div class="stats-branch${item.title === currentTitle ? " current" : ""}">
-              <img class="stats-avatar" src="${getPersonaByTitle(item.title)?.image || "/assets/personas/prompt-alchemist.jpg"}" alt="${item.title}" />
-              <div class="stats-node">
-                <strong>${item.title}</strong>
-                <span>${item.kind} · ${item.count} 人 · ${item.percent}%</span>
-              </div>
-              <div class="stats-bar" aria-hidden="true">
-                <div class="stats-fill" style="width: ${Math.max(item.percent, 3)}%"></div>
-              </div>
-            </div>
-          `,
-        )
-        .join("")}
-    `;
+    const root = document.createElement("div");
+    root.className = "stats-root";
+    root.textContent = "本站人格统计";
+    statsTree.appendChild(root);
+    for (const item of personas) {
+      const title = String(item?.title || "");
+      const branch = document.createElement("div");
+      branch.className = title === currentTitle ? "stats-branch current" : "stats-branch";
+      const img = document.createElement("img");
+      img.className = "stats-avatar";
+      img.src = getPersonaByTitle(title)?.image || "/assets/personas/prompt-alchemist.jpg";
+      img.alt = "";
+      const node = document.createElement("div");
+      node.className = "stats-node";
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      const meta = document.createElement("span");
+      const count = Number(item?.count) || 0;
+      const percent = Number(item?.percent) || 0;
+      meta.textContent = `${item?.kind || ""} · ${count} 人 · ${percent}%`;
+      node.append(strong, meta);
+      const bar = document.createElement("div");
+      bar.className = "stats-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("div");
+      fill.className = "stats-fill";
+      fill.style.width = `${Math.max(percent, 3)}%`;
+      bar.appendChild(fill);
+      branch.append(img, node, bar);
+      statsTree.appendChild(branch);
+    }
   }
 
   statsNotice.textContent = recorded
