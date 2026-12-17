@@ -27,102 +27,6 @@
           >
             {{ item.label }}
           </a>
-
-          <div
-            ref="tutorialsMenuRoot"
-            class="site-nav-menu"
-            :class="{
-              'site-nav-menu--open': isTutorialsMenuOpen,
-              'site-nav-menu--active': isTutorialsRoute,
-            }"
-            @mouseenter="openTutorialsMenu"
-            @mouseleave="scheduleCloseTutorialsMenu"
-            @focusout="handleTutorialsMenuFocusOut"
-          >
-            <button
-              ref="tutorialsMenuTrigger"
-              id="site-nav-tutorials-trigger"
-              class="site-nav-menu-trigger"
-              type="button"
-              aria-haspopup="menu"
-              :aria-expanded="isTutorialsMenuOpen"
-              aria-controls="site-nav-tutorials-menu"
-              @click="toggleTutorialsMenu"
-            >
-              教程
-              <span class="site-nav-menu-caret" aria-hidden="true">⌄</span>
-            </button>
-            <div
-              v-show="isTutorialsMenuOpen"
-              id="site-nav-tutorials-menu"
-              class="site-nav-menu-panel site-nav-tutorials-panel"
-              role="menu"
-              aria-labelledby="site-nav-tutorials-trigger"
-            >
-              <a
-                v-for="item in tutorialItems"
-                :key="item.href"
-                class="site-nav-menu-item"
-                :class="{ 'site-nav-menu-item--active': isItemActive(item) }"
-                :href="item.href"
-                :target="item.external ? '_blank' : undefined"
-                :rel="item.external ? 'noopener noreferrer' : undefined"
-                :aria-current="isItemActive(item) ? 'page' : undefined"
-                role="menuitem"
-              >
-                {{ item.label }}
-                <span v-if="item.external" class="site-nav-external" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div
-            ref="toolsMenuRoot"
-            class="site-nav-menu"
-            :class="{
-              'site-nav-menu--open': isToolsMenuOpen,
-              'site-nav-menu--active': isToolsRoute,
-            }"
-            @mouseenter="openToolsMenu"
-            @mouseleave="scheduleCloseToolsMenu"
-            @focusout="handleToolsMenuFocusOut"
-          >
-            <button
-              ref="toolsMenuTrigger"
-              id="site-nav-tools-trigger"
-              class="site-nav-menu-trigger"
-              type="button"
-              aria-haspopup="menu"
-              :aria-expanded="isToolsMenuOpen"
-              aria-controls="site-nav-tools-menu"
-              @click="toggleToolsMenu"
-            >
-              Tools
-              <span class="site-nav-menu-caret" aria-hidden="true">⌄</span>
-            </button>
-            <div
-              v-show="isToolsMenuOpen"
-              id="site-nav-tools-menu"
-              class="site-nav-menu-panel site-nav-tools-panel"
-              role="menu"
-              aria-labelledby="site-nav-tools-trigger"
-            >
-              <a
-                v-for="item in toolsItems"
-                :key="item.href"
-                class="site-nav-menu-item"
-                :class="{ 'site-nav-menu-item--active': isItemActive(item) }"
-                :href="item.href"
-                :target="item.external ? '_blank' : undefined"
-                :rel="item.external ? 'noopener noreferrer' : undefined"
-                :aria-current="isItemActive(item) ? 'page' : undefined"
-                role="menuitem"
-              >
-                {{ item.label }}
-                <span v-if="item.external" class="site-nav-external" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
         </div>
 
         <div class="site-nav-actions">
@@ -254,42 +158,6 @@
             </a>
           </div>
 
-          <div class="site-nav-drawer-section" aria-labelledby="site-nav-mobile-tutorials-title">
-            <h3 id="site-nav-mobile-tutorials-title" class="site-nav-drawer-label">教程</h3>
-            <a
-              v-for="item in tutorialItems"
-              :key="`mobile-tutorial-${item.href}`"
-              class="site-nav-drawer-link"
-              :class="{ 'site-nav-drawer-link--active': isItemActive(item) }"
-              :href="item.href"
-              :target="item.external ? '_blank' : undefined"
-              :rel="item.external ? 'noopener noreferrer' : undefined"
-              :aria-current="isItemActive(item) ? 'page' : undefined"
-              @click="closeMobileMenu"
-            >
-              {{ item.label }}
-              <span v-if="item.external" class="site-nav-external" aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div class="site-nav-drawer-section" aria-labelledby="site-nav-mobile-tools-title">
-            <h3 id="site-nav-mobile-tools-title" class="site-nav-drawer-label">Tools</h3>
-            <a
-              v-for="item in toolsItems"
-              :key="`mobile-tool-${item.href}`"
-              class="site-nav-drawer-link"
-              :class="{ 'site-nav-drawer-link--active': isItemActive(item) }"
-              :href="item.href"
-              :target="item.external ? '_blank' : undefined"
-              :rel="item.external ? 'noopener noreferrer' : undefined"
-              :aria-current="isItemActive(item) ? 'page' : undefined"
-              @click="closeMobileMenu"
-            >
-              {{ item.label }}
-              <span v-if="item.external" class="site-nav-external" aria-hidden="true">↗</span>
-            </a>
-          </div>
-
           <div class="site-nav-drawer-section" aria-labelledby="site-nav-mobile-account-title">
             <h3 id="site-nav-mobile-account-title" class="site-nav-drawer-label">账户</h3>
             <a
@@ -365,14 +233,8 @@ const focusableSelector = [
 
 const user = computed(() => authState.user);
 const isPageScrolled = ref(false);
-const isTutorialsMenuOpen = ref(false);
-const isToolsMenuOpen = ref(false);
 const isUserMenuOpen = ref(false);
 const isMobileMenuOpen = ref(false);
-const tutorialsMenuRoot = ref(null);
-const tutorialsMenuTrigger = ref(null);
-const toolsMenuRoot = ref(null);
-const toolsMenuTrigger = ref(null);
 const userMenuRoot = ref(null);
 const userMenuTrigger = ref(null);
 const mobileMenuTrigger = ref(null);
@@ -380,13 +242,7 @@ const mobileDrawer = ref(null);
 const mobileCloseButton = ref(null);
 
 const primaryItems = computed(() => props.items.filter((item) => item.primary));
-const tutorialItems = computed(() => props.items.filter((item) => item.group === "tutorials"));
-const toolsItems = computed(
-  () => props.items.filter((item) => !item.primary && item.group !== "tutorials"),
-);
 const currentComparablePath = computed(() => normalizePath(props.currentPath));
-const isTutorialsRoute = computed(() => tutorialItems.value.some((item) => isItemActive(item)));
-const isToolsRoute = computed(() => toolsItems.value.some((item) => isItemActive(item)));
 const isCommunityRoute = computed(
   () =>
     currentComparablePath.value === "/community" ||
@@ -406,8 +262,6 @@ const loginHref = computed(() => {
   return `/login?next=${encodeURIComponent(current)}`;
 });
 
-let tutorialsMenuCloseTimer = 0;
-let toolsMenuCloseTimer = 0;
 let userMenuCloseTimer = 0;
 let previousBodyOverflow = "";
 let isBodyScrollLockedByNav = false;
@@ -422,8 +276,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  clearTutorialsMenuCloseTimer();
-  clearToolsMenuCloseTimer();
   clearUserMenuCloseTimer();
   window.removeEventListener("scroll", syncPageScroll);
   document.removeEventListener("pointerdown", handleDocumentPointerDown);
@@ -455,10 +307,7 @@ function isItemActive(item) {
 }
 
 function isPrimaryItemActive(item) {
-  if (
-    itemPath(item) === "/works" &&
-    (isTutorialsRoute.value || isToolsRoute.value || isSubmissionRoute.value)
-  ) {
+  if (itemPath(item) === "/works" && isSubmissionRoute.value) {
     return false;
   }
   return isItemActive(item);
@@ -472,98 +321,20 @@ async function loadUser() {
   }
 }
 
-function clearTutorialsMenuCloseTimer() {
-  if (!tutorialsMenuCloseTimer) return;
-  window.clearTimeout(tutorialsMenuCloseTimer);
-  tutorialsMenuCloseTimer = 0;
-}
-
-function clearToolsMenuCloseTimer() {
-  if (!toolsMenuCloseTimer) return;
-  window.clearTimeout(toolsMenuCloseTimer);
-  toolsMenuCloseTimer = 0;
-}
-
 function clearUserMenuCloseTimer() {
   if (!userMenuCloseTimer) return;
   window.clearTimeout(userMenuCloseTimer);
   userMenuCloseTimer = 0;
 }
 
-function openTutorialsMenu() {
-  clearTutorialsMenuCloseTimer();
-  clearToolsMenuCloseTimer();
-  clearUserMenuCloseTimer();
-  isToolsMenuOpen.value = false;
-  isUserMenuOpen.value = false;
-  isTutorialsMenuOpen.value = true;
-}
-
-function toggleTutorialsMenu() {
-  clearTutorialsMenuCloseTimer();
-  const nextState = !isTutorialsMenuOpen.value;
-  isToolsMenuOpen.value = false;
-  isUserMenuOpen.value = false;
-  isTutorialsMenuOpen.value = nextState;
-}
-
-function scheduleCloseTutorialsMenu() {
-  clearTutorialsMenuCloseTimer();
-  tutorialsMenuCloseTimer = window.setTimeout(() => {
-    isTutorialsMenuOpen.value = false;
-  }, menuCloseDelay);
-}
-
-function handleTutorialsMenuFocusOut(event) {
-  if (!event.currentTarget.contains(event.relatedTarget)) {
-    scheduleCloseTutorialsMenu();
-  }
-}
-
-function openToolsMenu() {
-  clearTutorialsMenuCloseTimer();
-  clearToolsMenuCloseTimer();
-  clearUserMenuCloseTimer();
-  isTutorialsMenuOpen.value = false;
-  isUserMenuOpen.value = false;
-  isToolsMenuOpen.value = true;
-}
-
-function toggleToolsMenu() {
-  clearToolsMenuCloseTimer();
-  const nextState = !isToolsMenuOpen.value;
-  isTutorialsMenuOpen.value = false;
-  isUserMenuOpen.value = false;
-  isToolsMenuOpen.value = nextState;
-}
-
-function scheduleCloseToolsMenu() {
-  clearToolsMenuCloseTimer();
-  toolsMenuCloseTimer = window.setTimeout(() => {
-    isToolsMenuOpen.value = false;
-  }, menuCloseDelay);
-}
-
-function handleToolsMenuFocusOut(event) {
-  if (!event.currentTarget.contains(event.relatedTarget)) {
-    scheduleCloseToolsMenu();
-  }
-}
-
 function openUserMenu() {
-  clearTutorialsMenuCloseTimer();
   clearUserMenuCloseTimer();
-  clearToolsMenuCloseTimer();
-  isTutorialsMenuOpen.value = false;
-  isToolsMenuOpen.value = false;
   isUserMenuOpen.value = true;
 }
 
 function toggleUserMenu() {
   clearUserMenuCloseTimer();
   const nextState = !isUserMenuOpen.value;
-  isTutorialsMenuOpen.value = false;
-  isToolsMenuOpen.value = false;
   isUserMenuOpen.value = nextState;
 }
 
@@ -581,12 +352,6 @@ function handleUserMenuFocusOut(event) {
 }
 
 function handleDocumentPointerDown(event) {
-  if (isTutorialsMenuOpen.value && !tutorialsMenuRoot.value?.contains(event.target)) {
-    isTutorialsMenuOpen.value = false;
-  }
-  if (isToolsMenuOpen.value && !toolsMenuRoot.value?.contains(event.target)) {
-    isToolsMenuOpen.value = false;
-  }
   if (isUserMenuOpen.value && !userMenuRoot.value?.contains(event.target)) {
     isUserMenuOpen.value = false;
   }
@@ -606,15 +371,7 @@ function handleDocumentKeydown(event) {
   }
 
   if (event.key !== "Escape") return;
-  if (isTutorialsMenuOpen.value) {
-    event.preventDefault();
-    isTutorialsMenuOpen.value = false;
-    nextTick(() => tutorialsMenuTrigger.value?.focus());
-  } else if (isToolsMenuOpen.value) {
-    event.preventDefault();
-    isToolsMenuOpen.value = false;
-    nextTick(() => toolsMenuTrigger.value?.focus());
-  } else if (isUserMenuOpen.value) {
+  if (isUserMenuOpen.value) {
     event.preventDefault();
     isUserMenuOpen.value = false;
     nextTick(() => userMenuTrigger.value?.focus());
@@ -631,8 +388,6 @@ function toggleMobileMenu() {
 
 function openMobileMenu() {
   if (isMobileMenuOpen.value) return;
-  isTutorialsMenuOpen.value = false;
-  isToolsMenuOpen.value = false;
   isUserMenuOpen.value = false;
   isMobileMenuOpen.value = true;
   lockBodyScroll();

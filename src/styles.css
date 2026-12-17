@@ -4860,6 +4860,28 @@ a.author-avatar:focus-visible {
   padding-top: 0;
 }
 
+.help-resource-links {
+  display: grid;
+  gap: 8px;
+}
+
+.help-resource-links a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-weight: 760;
+}
+
+.help-resource-links a:hover,
+.help-resource-links a:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+
 .admin-user-table {
   width: 100%;
   min-width: 820px;

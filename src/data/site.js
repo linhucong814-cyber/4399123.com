@@ -22,44 +22,62 @@ export const navigationItems = [
     primary: true,
   },
   {
-    label: "Agent 提示词模板生成器",
-    href: "/vibe-coding/agent-prompt-template/",
+    label: "帮助中心",
+    href: "/help",
+    primary: true,
+  },
+];
+
+export const helpCenterResources = [
+  {
+    id: "tutorials",
+    eyebrow: "Tutorials",
+    title: "教程",
+    items: [
+      {
+        label: "提示词模板库",
+        href: "/vibe-coding/prompt-library/",
+      },
+      {
+        label: "如何使用 Codex 教学手册",
+        href: "/vibe-coding/codex-tutorial/",
+      },
+      {
+        label: "ChatGPT 橙皮书",
+        href: "https://bozhoudev.github.io/codex-orange-book/",
+        external: true,
+      },
+      {
+        label: "焚诀",
+        href: "https://fenjue.org/",
+        external: true,
+      },
+    ],
   },
   {
-    label: "OpenClaw 第三方 API 配置生成器",
-    href: "/vibe-coding/openclaw-easy-config/",
-  },
-  {
-    label: "提示词模板库",
-    href: "/vibe-coding/prompt-library/",
-    group: "tutorials",
-  },
-  {
-    label: "如何使用 Codex 教学手册",
-    href: "/vibe-coding/codex-tutorial/",
-    group: "tutorials",
-  },
-  {
-    label: "ChatGPT 橙皮书",
-    href: "https://bozhoudev.github.io/codex-orange-book/",
-    external: true,
-    group: "tutorials",
-  },
-  {
-    label: "图片画布",
-    href: "https://i.shinemoon.com/",
-    external: true,
-  },
-  {
-    label: "中转站",
-    href: "https://shinemoon.com/",
-    external: true,
-  },
-  {
-    label: "焚诀",
-    href: "https://fenjue.org/",
-    external: true,
-    group: "tutorials",
+    id: "tools",
+    eyebrow: "Tools",
+    title: "工具",
+    items: [
+      {
+        label: "Agent 提示词模板生成器",
+        href: "/vibe-coding/agent-prompt-template/",
+      },
+      {
+        label: "OpenClaw 第三方 API 配置生成器",
+        href: "/vibe-coding/openclaw-easy-config/",
+      },
+      {
+        label: "图片画布",
+        href: "https://i.shinemoon.com/",
+        external: true,
+      },
+      {
+        label: "中转站",
+        href: "https://shinemoon.com/",
+        external: true,
+      },
+    ],
   },
 ];
 

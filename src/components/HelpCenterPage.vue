@@ -10,6 +10,7 @@
 
     <div class="help-layout">
       <aside class="auth-panel help-sidebar">
+        <a v-for="group in helpCenterResources" :key="group.id" :href="`#${group.id}`">{{ group.title }}</a>
         <a href="#faq">常见问题</a>
         <a href="#account">账户问题</a>
         <a href="#publishing">作品发布</a>
@@ -18,6 +19,28 @@
       </aside>
 
       <div class="help-content">
+        <section
+          v-for="group in helpCenterResources"
+          :id="group.id"
+          :key="group.id"
+          class="auth-panel account-card"
+        >
+          <p class="eyebrow">{{ group.eyebrow }}</p>
+          <h3>{{ group.title }}</h3>
+          <div class="help-resource-links">
+            <a
+              v-for="item in group.items"
+              :key="item.href"
+              :href="item.href"
+              :target="item.external ? '_blank' : undefined"
+              :rel="item.external ? 'noopener noreferrer' : undefined"
+            >
+              {{ item.label }}
+              <span v-if="item.external" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
         <section id="faq" class="auth-panel account-card">
           <p class="eyebrow">FAQ</p>
           <h3>常见问题</h3>
@@ -93,11 +116,12 @@
 </template>
 
 <script setup>
+import { helpCenterResources } from "../data/site";
 import { setPageSeo } from "../utils/seo";
 
 setPageSeo({
   title: "帮助中心",
-  description: "4399123.com 帮助中心：常见问题、账户问题、作品发布、审核规则和联系支持。",
+  description: "4399123.com 帮助中心：教程、工具、常见问题、账户问题、作品发布、审核规则和联系支持。",
   path: "/help",
 });
 </script>
