@@ -455,6 +455,33 @@
   gap: 3px;
 }
 
+.site-nav-menu-label,
+.site-nav-drawer-sublabel {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.site-nav-menu-label {
+  grid-column: 1 / -1;
+  margin: 4px 12px 2px;
+}
+
+.site-nav-menu-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 6px 8px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.site-nav-drawer-sublabel {
+  grid-column: 1 / -1;
+  margin: 2px 0 6px !important;
+}
+
+
 .site-nav-tutorials-panel,
 .site-nav-account-panel {
   display: grid;

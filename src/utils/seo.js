@@ -2,7 +2,7 @@ import { isShareablePath } from "./share";
 const siteUrl = "https://4399123.com";
 const siteName = "4399123";
 const defaultDescription =
-  "4399123 是一个为「创造想法」而生的 Vibe Coding 社区：把 AI 与 Vibe Coding 的想法做成可直接点击的作品，在作品、博客与社区讨论之间持续迭代。";
+  "4399123 是一个为「创造想法」而生的 Vibe Coding 创作空间：把 AI 与 Vibe Coding 的想法做成可直接点击的作品，在作品与博客中分享迭代。";
 const defaultImage = `${siteUrl}/assets/brand/4399123-share-20261029.png`;
 
 export function setPageSeo({
@@ -60,7 +60,7 @@ export function setPageSeo({
 
 export function defaultSeo() {
   setPageSeo({
-    title: "4399123 为创造想法而生的 Vibe Coding 社区",
+    title: "4399123 为创造想法而生的 Vibe Coding 创作空间",
     includeSiteName: false,
     path: "/",
     jsonLd: {

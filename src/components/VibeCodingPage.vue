@@ -6,7 +6,7 @@
         <component :is="embedded ? 'h2' : 'h1'">Vibe Coding</component>
       </div>
       <p class="vibe-page-summary">
-        从想法到可点击的作品：这里汇集 4399123 的官方项目、社区投稿和构建日志。
+        从想法到可点击的作品：这里汇集 4399123 的官方项目、作品投稿和构建日志。
       </p>
     </div>
 
@@ -18,7 +18,7 @@
         </div>
         <div class="share-section-actions">
           <p class="vibe-page-summary">
-            首栏专门收集用户提交并通过审核的 Vibe Coding 作品，让访客先看到社区里正在发布的新项目。
+            首栏专门收集用户提交并通过审核的 Vibe Coding 作品，让访客先看到正在发布的新项目。
           </p>
           <a class="secondary-link compact-action" href="/works#works-list">查看全部</a>
           <a class="primary-link compact-action" href="/vibe-coding/share">提交作品</a>

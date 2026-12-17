@@ -66,7 +66,7 @@
             <div>
               <small>{{ credit ? "原作者" : "作者" }}</small>
               <a v-if="credit?.authorUrl" :href="credit.authorUrl" target="_blank" rel="noopener noreferrer">{{ authorName }}</a>
-              <a v-else-if="work.author?.id && !work.isOfficial" :href="`/users/${work.author.id}`">{{ authorName }}</a>
+              <span v-else-if="work.author?.id && !work.isOfficial">{{ authorName }}</span>
               <strong v-else>{{ authorName }}</strong>
             </div>
           </div>
@@ -113,15 +113,6 @@
           :initial-count="stats.comments || 0"
           @count="stats.comments = $event"
         />
-        <section class="work-posts" aria-labelledby="work-posts-title">
-          <h2 id="work-posts-title">社区讨论</h2>
-          <a v-for="post in posts" :key="post.id" class="work-post-row" :href="post.url">
-            <strong>{{ post.title }}</strong>
-            <span>@{{ post.author.username }} · {{ post.channelLabel }} · {{ post.replyCount }} 回复</span>
-          </a>
-          <p v-if="!posts.length" class="work-comment-empty">还没有帖子关联这个作品。</p>
-          <a class="work-post-new" :href="`/community?compose=1&work=${encodeURIComponent(work.slug)}`">发帖讨论这个作品</a>
-        </section>
       </div>
 
       <section v-if="related.length" class="work-related">
@@ -141,7 +132,7 @@ const OFFICIAL_AVATAR = "/assets/brand/4399123-domain-logo-transparent.png";
 import WorkAdminBar from "./WorkAdminBar.vue";
 import WorkComments from "./WorkComments.vue";
 import WorkPreviewFrame from "./WorkPreviewFrame.vue";
-import { getWork, getWorkPosts, previewUrl, recordWorkView, setWorkFavorite, setWorkLike } from "../../services/works";
+import { getWork, previewUrl, recordWorkView, setWorkFavorite, setWorkLike } from "../../services/works";
 import { addRecentWork } from "../../utils/recentWorks";
 import { setPageSeo } from "../../utils/seo";
 import { workCoverUrl } from "../../data/workArtwork";
@@ -159,7 +150,6 @@ const liked = ref(false);
 const favorited = ref(false);
 const actionMessage = ref("");
 const stats = reactive({ views: 0, likes: 0, favorites: 0, comments: 0 });
-const posts = ref([]);
 
 const authorName = computed(() => work.value?.author?.name || work.value?.author?.username || "匿名");
 const AVATAR_COLORS = ["#2f6f10", "#1864ab", "#b8420a", "#5a37c9", "#b02556", "#0b7285"];
@@ -204,12 +194,6 @@ async function load() {
     liked.value = Boolean(data.work.viewer?.liked);
     favorited.value = Boolean(data.work.viewer?.favorited);
     applySeo(data.work);
-    posts.value = [];
-    getWorkPosts(props.slug)
-      .then((result) => {
-        posts.value = Array.isArray(result.posts) ? result.posts : [];
-      })
-      .catch(() => {});
     if (!data.work.status || data.work.status === "approved") {
       addRecentWork(data.work);
       recordWorkView(props.slug)

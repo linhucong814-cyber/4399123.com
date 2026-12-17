@@ -2,7 +2,6 @@
   <nav
     class="site-nav"
     :class="{
-      'site-nav--community': isCommunityRoute,
       'site-nav--home': isHomeRoute,
       'site-nav--scrolled': isPageScrolled,
     }"
@@ -243,11 +242,6 @@ const mobileCloseButton = ref(null);
 
 const primaryItems = computed(() => props.items.filter((item) => item.primary));
 const currentComparablePath = computed(() => normalizePath(props.currentPath));
-const isCommunityRoute = computed(
-  () =>
-    currentComparablePath.value === "/community" ||
-    currentComparablePath.value.startsWith("/community/"),
-);
 const isHomeRoute = computed(() => currentComparablePath.value === "/");
 const isSubmissionRoute = computed(
   () => currentComparablePath.value === "/vibe-coding/share",

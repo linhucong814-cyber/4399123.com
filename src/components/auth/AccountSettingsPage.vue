@@ -6,7 +6,6 @@
         <h2>账户设置</h2>
       </div>
       <div class="inline-actions">
-        <a v-if="user?.id" class="secondary-link compact-action" :href="publicProfileHref(user)">公开主页</a>
         <a class="secondary-link compact-action" href="/account">返回后台</a>
         <a class="secondary-link compact-action" href="/help">帮助中心</a>
       </div>
@@ -51,7 +50,7 @@
 
       <div class="account-main">
         <div v-if="!user.emailVerified" class="auth-notice">
-          <p>当前账号只能浏览公开内容。请先验证邮箱，再修改资料、参与社区或提交作品。</p>
+          <p>当前账号只能浏览公开内容。请先验证邮箱，再修改资料或提交作品。</p>
           <a class="primary-link compact-action" href="/verify-email">验证邮箱</a>
         </div>
 
@@ -762,9 +761,6 @@ function statusLabel(value) {
   return value === "disabled" ? "已禁用" : "正常";
 }
 
-function publicProfileHref(nextUser) {
-  return nextUser?.id ? `/users/${encodeURIComponent(nextUser.id)}` : "/community";
-}
 
 function formatTime(value) {
   if (!value) return "暂无";

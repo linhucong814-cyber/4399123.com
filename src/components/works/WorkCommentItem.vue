@@ -1,7 +1,7 @@
 <template>
   <article class="work-comment-item">
     <header>
-      <a v-if="comment.author" class="work-comment-author" :href="`/users/${comment.author.id}`">@{{ comment.author.username }}</a>
+      <span v-if="comment.author" class="work-comment-author">@{{ comment.author.username }}</span>
       <span v-else class="work-comment-author is-deleted">已删除</span>
       <time :datetime="comment.createdAt">{{ formatTime(comment.createdAt) }}</time>
     </header>

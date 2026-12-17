@@ -1,5 +1,5 @@
 export const aboutContent = {
-  "lede": "4399123 是一个为「创造想法」而生的 Vibecoding 社区与 AI 创作工作台。",
+  "lede": "4399123 是一个为「创造想法」而生的 Vibecoding 创作空间与 AI 创作工作台。",
   "sections": [
     {
       "id": "creative-space",

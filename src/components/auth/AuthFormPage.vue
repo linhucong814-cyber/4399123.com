@@ -12,7 +12,7 @@
 
     <form class="auth-panel" @submit.prevent="submit">
       <p class="auth-lead">
-        使用 4399123.com 统一账号进入社区、作品分享和个人后台。
+        使用 4399123.com 统一账号进入作品分享和个人后台。
       </p>
 
       <!-- 登录 -->

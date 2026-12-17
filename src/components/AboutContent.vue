@@ -10,7 +10,6 @@
         <p class="docs-hero-lede">{{ aboutContent.lede }}</p>
         <div class="docs-hero-actions" aria-label="关于 4399123 快捷入口">
           <a class="docs-primary-action" href="/works">浏览作品</a>
-          <a class="docs-text-action" href="/community">进入社区 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 

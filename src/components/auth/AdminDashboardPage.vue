@@ -60,7 +60,7 @@
           </a>
           <a href="/admin/content">
             <strong>内容管理</strong>
-            <span>浏览社区帖子，删除或恢复违规内容。</span>
+            <span>浏览已归档的社区帖子，删除或恢复违规内容。</span>
           </a>
           <a href="/admin/vibe-coding-submissions">
             <strong>作品审核</strong>

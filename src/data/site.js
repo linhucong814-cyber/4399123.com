@@ -7,18 +7,8 @@ export const brandDigits = "4399123".split("").map((value, index) => ({
 
 export const navigationItems = [
   {
-    label: "作品",
+    label: "游戏",
     href: "/works",
-    primary: true,
-  },
-  {
-    label: "社区",
-    href: "/community",
-    primary: true,
-  },
-  {
-    label: "博客",
-    href: "/blog",
     primary: true,
   },
   {
@@ -59,6 +49,10 @@ export const helpCenterResources = [
     eyebrow: "Tools",
     title: "工具",
     items: [
+      {
+        label: "博客",
+        href: "/blog",
+      },
       {
         label: "Agent 提示词模板生成器",
         href: "/vibe-coding/agent-prompt-template/",

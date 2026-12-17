@@ -38,7 +38,7 @@
             <tr v-for="item in posts" :key="item.id" :class="{ 'admin-row-banned': item.isDeleted }">
               <td>{{ item.id }}</td>
               <td>
-                <a v-if="!item.isDeleted" :href="`/community/posts/${item.id}`" target="_blank" rel="noopener noreferrer">{{ item.title || "(无标题)" }}</a>
+                <span v-if="!item.isDeleted">{{ item.title || "(无标题)" }}</span>
                 <span v-else>{{ item.title || "(无标题)" }}</span>
                 <p class="admin-excerpt">{{ item.excerpt }}</p>
               </td>

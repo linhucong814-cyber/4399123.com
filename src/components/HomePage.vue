@@ -16,15 +16,14 @@
     </h1>
 
     <p class="minimal-home__tagline">
-      为创造想法而生的 <span class="minimal-home__accent">Vibe Coding</span> 社区
+      为创造想法而生的 <span class="minimal-home__accent">Vibe Coding</span> 创作空间
     </p>
     <p class="minimal-home__lede">
-      把 AI 与 Vibe Coding 的想法做成可直接点击的作品，在作品、博客与社区讨论之间持续迭代。
+      把 AI 与 Vibe Coding 的想法做成可直接点击的作品，在作品与博客中分享迭代。
     </p>
 
     <div class="minimal-home__actions">
       <a class="minimal-home__cta minimal-home__cta--primary" href="/works">浏览作品</a>
-      <a class="minimal-home__cta" href="/community">进入社区</a>
       <a class="minimal-home__cta" href="#about">了解 4399123</a>
     </div>
 

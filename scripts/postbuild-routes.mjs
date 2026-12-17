@@ -57,7 +57,6 @@ function appShellHtml(itemsForPage) {
     `    <p>${escapeHtml(siteDescription)}</p>`,
     "    <nav>",
     '      <a href="/blog">最新内容</a>',
-    '      <a href="/community">社区</a>',
     '      <a href="/works">Vibe Coding</a>',
     '      <a href="/rss.xml">RSS</a>',
     "    </nav>",
@@ -90,7 +89,7 @@ function aboutShellHtml({ embedded = false } = {}) {
       section.id === "belief" ? '<a href="/vibe-coding/share">分享你的作品</a>' : "",
       '</section>',
     ].join("\n")),
-    '<nav><a href="/works">浏览作品</a> <a href="/community">进入社区</a></nav>',
+    '<nav><a href="/works">浏览作品</a></nav>',
     '</section>',
   ].join("\n");
 }
@@ -100,11 +99,10 @@ function homeShellHtml(latestItems = []) {
     '<div id="app">',
     '  <main class="seo-static">',
     "    <h1>4399123</h1>",
-    "    <p>为创造想法而生的 Vibe Coding 社区。</p>",
+    "    <p>为创造想法而生的 Vibe Coding 创作空间。</p>",
     `    <p>${escapeHtml(siteDescription)}</p>`,
     "    <nav>",
     '      <a href="/works">浏览作品</a>',
-    '      <a href="/community">进入社区</a>',
     '      <a href="/blog">阅读博客</a>',
     '      <a href="#about">了解 4399123</a>',
     "    </nav>",
@@ -158,7 +156,7 @@ function simpleStaticPage({ route, title, description, heading, body, links = []
 }
 
 const homeMeta = metaHtml({
-  title: "4399123 为创造想法而生的 Vibe Coding 社区",
+  title: "4399123 为创造想法而生的 Vibe Coding 创作空间",
   includeSiteName: false,
   description: siteDescription,
   url: "/",
@@ -183,9 +181,9 @@ await writeRoute(
   simpleStaticPage({
     route: "/login",
     title: "登录",
-    description: "登录 4399123.com，参与社区讨论、发布作品与评论。",
+    description: "登录 4399123.com，发布作品与评论博客。",
     heading: "登录",
-    body: "登录后可以参与社区讨论、发布 Vibe Coding 作品和评论博客。",
+    body: "登录后可以发布 Vibe Coding 作品和评论博客。",
     links: [
       { href: "/register", label: "注册新账号" },
       { href: "/forgot-password", label: "忘记密码" },
@@ -199,9 +197,9 @@ await writeRoute(
   simpleStaticPage({
     route: "/register",
     title: "注册",
-    description: "注册 4399123.com 账号，加入为创造想法而生的 Vibe Coding 社区。",
+    description: "注册 4399123.com 账号，提交 Vibe Coding 作品。",
     heading: "注册",
-    body: "注册账号即可参与社区讨论、提交 Vibe Coding 作品并跟进审核进度。",
+    body: "注册账号即可提交 Vibe Coding 作品并跟进审核进度。",
     links: [
       { href: "/login", label: "已有账号，去登录" },
       { href: "/help", label: "帮助中心" },
@@ -214,9 +212,9 @@ await writeRoute(
   simpleStaticPage({
     route: "/account",
     title: "用户后台",
-    description: "查看 4399123.com 账号状态、作品审核进度、社区消息和管理入口。",
+    description: "查看 4399123.com 账号状态、作品审核进度和管理入口。",
     heading: "用户后台",
-    body: "登录后可以查看账号状态、作品审核进度、社区消息和管理入口。",
+    body: "登录后可以查看账号状态、作品审核进度和管理入口。",
     links: [
       { href: "/login?next=/account", label: "登录" },
       { href: "/register?next=/account", label: "注册" },
@@ -251,7 +249,6 @@ await writeRoute(
     body: "查看常见问题、账户问题、作品发布、审核规则和联系支持方式。",
     links: [
       { href: "/account", label: "用户后台" },
-      { href: "/community?channel=meta", label: "站务反馈" },
       { href: "/vibe-coding/share", label: "提交作品" },
     ],
   }),
@@ -274,7 +271,7 @@ await writeRoute(
 );
 
 const docsDescription =
-  "4399123 是一个为创造想法而生的 Vibecoding 社区与 AI 创作工作台，让想法从 idea 走向 build 与 share。";
+  "4399123 是一个为创造想法而生的 Vibecoding 创作空间与 AI 创作工作台，让想法从 idea 走向 build 与 share。";
 
 await writeRoute(
   "/docs",
@@ -387,42 +384,6 @@ await writeRoute(
   ),
 );
 
-await writeRoute(
-  "/community",
-  replaceApp(
-    replaceHead(
-      indexHtml,
-      metaHtml({
-        title: "社区",
-        description: "4399123 社区：围绕 Vibe Coding、AI 工具、作品展示、需求反馈和站点建设的轻量讨论区。",
-        url: "/community",
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "4399123 社区",
-          description: "围绕 Vibe Coding、AI 工具、作品展示、需求反馈和站点建设的轻量讨论区。",
-          url: `${siteUrl}/community`,
-          inLanguage: "zh-CN",
-          isPartOf: {
-            "@type": "WebSite",
-            name: "4399123",
-            url: siteUrl,
-          },
-        },
-      }),
-    ),
-    [
-      '<div id="app">',
-      '  <main class="seo-static">',
-      "    <h1>4399123 社区</h1>",
-      "    <p>围绕 Vibe Coding、AI 工具、作品展示、需求反馈和站点建设的轻量讨论区。</p>",
-      '    <a href="/login">登录后参与讨论</a>',
-      "  </main>",
-      "</div>",
-    ].join("\n"),
-  ),
-);
-
 // Legacy URL merged into /works: static fallback redirect (Caddy sends the real 301).
 await writeRoute(
   "/vibe-coding",
@@ -474,7 +435,7 @@ await writeRoute(
       indexHtml,
       metaHtml({
         title: "作品",
-        description: "浏览 4399123 社区的 Vibe Coding 作品：网页工具、小游戏、AI 应用和可视化实验，可按分类、标签筛选，在线体验。",
+        description: "浏览 4399123 的 Vibe Coding 作品：网页工具、小游戏、AI 应用和可视化实验，可按分类、标签筛选，在线体验。",
         url: "/works",
         jsonLd: {
           "@context": "https://schema.org",

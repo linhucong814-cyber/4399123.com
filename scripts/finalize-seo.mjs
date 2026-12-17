@@ -59,7 +59,7 @@ async function walk(dir) {
     ];
     if (socialImage.endsWith(fallback)) tags.push('<meta property="og:image:width" content="1730">', '<meta property="og:image:height" content="909">', '<meta property="og:image:type" content="image/png">');
     html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '').replace(/<meta\b[^>]*>/gi, tag => /^(description|robots|og:.*|twitter:.*)$/.test(attr(tag,'name') || attr(tag,'property')) ? '' : tag).replace(/<link\b[^>]*>/gi, tag => attr(tag,'rel') === 'canonical' ? '' : tag).replace('</head>', `${tags.join('\n')}\n</head>`);
-    if (!isSpa && !noindex) html = html.replace('</body>', '<script type="module" src="/assets/site-share-v1.js"></script>\n</body>');
+    if (!isSpa && !noindex) html = html.replace('</body>', '<script type="module" src="/assets/site-share-v2.js"></script>\n</body>');
     await fs.writeFile(file, html);
     if (!noindex) entries.set(url, { url, title, description, image: socialImage, lastmod: item?.date });
   }
@@ -78,9 +78,11 @@ const staticEntries = [...entries.values()].filter(e => !new URL(e.url).pathname
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + staticEntries.map(e => `  <url><loc>${escapeHtml(e.url)}</loc>${e.lastmod && /^\d{4}-\d{2}-\d{2}$/.test(e.lastmod) ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n';
 await fs.writeFile(path.join(dist, 'sitemap-static.xml'), xml);
 await fs.writeFile(path.join(dist, 'seo-pages.json'), JSON.stringify([...entries.values()]));
-await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nAllow: /api/community/attachments/\nAllow: /api/vibe-coding/prompt-library/images/\nAllow: /api/vibe-coding/submissions/*/cover$\nSitemap: ${siteUrl}/sitemap.xml\n`);
-await fs.copyFile('src/utils/share.js', path.join(dist, 'assets/share-core-v1.js'));
-await fs.copyFile('scripts/site-share.js', path.join(dist, 'assets/site-share-v1.js'));
+await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nAllow: /api/vibe-coding/prompt-library/images/\nAllow: /api/vibe-coding/submissions/*/cover$\nSitemap: ${siteUrl}/sitemap.xml\n`);
+await fs.copyFile('src/utils/share.js', path.join(dist, 'assets/share-core-v2.js'));
+await fs.copyFile('scripts/site-share.js', path.join(dist, 'assets/site-share-v2.js'));
 console.log(`Verified social metadata for ${entries.size} public HTML pages; generated static sitemap.`);
 
-await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['static','works','posts','prompts','blog'].map(section => `<sitemap><loc>${siteUrl}/sitemap-${section}.xml</loc></sitemap>`).join('') + '</sitemapindex>');
+await fs.writeFile(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['static','works','prompts','blog'].map(section => `<sitemap><loc>${siteUrl}/sitemap-${section}.xml</loc></sitemap>`).join('') + '</sitemapindex>');
+
+await fs.writeFile(path.join(dist, 'assets/share-panel-v2.js'), (await fs.readFile('src/utils/sharePanel.js', 'utf8')).replace('./share.js', './share-core-v2.js'));

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>每日资讯 · 4399123</title>
+  <meta name="description" content="X 平台 AI 热点每日整理，可按日期查看与关键词搜索。" />
+  <meta name="theme-color" content="#f6f7f3" />
+  <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
+  <style>
+    :root {
+      --motion-ease: cubic-bezier(.2, .8, .2, 1);
+      --motion-fast: .16s;
+      color-scheme: light;
+      --bg: #f6f7f3;
+      --ink: #171918;
+      --muted: #5f6661;
+      --line: rgba(23, 25, 24, 0.12);
+      --panel: rgba(255, 255, 255, 0.72);
+      --green: #1e6f5c;
+      --blue: #294f8f;
+      --yellow: #f0c85a;
+      --shadow: 0 10px 30px rgba(23, 25, 24, 0.10);
+      --radius-s: 6px;
+      --radius-m: 10px;
+      --site-bar-height: 3.5rem;
+      --site-bar-gutter: 1.25rem;
+      --site-bar-gap: 0.75rem;
+      --site-bar-item-gap: 0.2rem;
+      --site-bar-item-pad: 0.7rem;
+      --site-bar-control: 2.25rem;
+      --site-bar-radius: 999px;
+      --site-bar-font: 0.92rem;
+      --site-bar-brand-font: 1rem;
+      --site-bar-brand-gap: 0.55rem;
+      --site-bar-logo: 1.55rem;
+      --site-bar-line: 1px;
+      --site-bar-divider: 1.1rem;
+      --site-bar-shadow: 0 8px 24px rgba(23, 25, 24, 0.06);
+      --site-bar-mobile-height: 3.35rem;
+      --site-bar-mobile-gutter: 0.85rem;
+      --site-bar-mobile-brand-font: 0.95rem;
+      --site-bar-mobile-logo: 1.4rem;
+      --site-bar-touch-control: 2.5rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.7), transparent 36rem),
+        radial-gradient(circle at 82% 72%, rgba(30, 111, 92, 0.04), transparent 26rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :where(a, button, input, select):focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: var(--site-bar-line) solid var(--line);
+      background: linear-gradient(100deg, color-mix(in srgb, var(--blue) 4%, var(--bg)), color-mix(in srgb, var(--green) 6%, var(--bg)));
+    }
+    .site-nav-shell {
+      display: flex;
+      align-items: center;
+      width: calc(100% - var(--site-bar-gutter) * 2);
+      min-height: var(--site-bar-height);
+      margin: 0 auto;
+      gap: var(--site-bar-gap);
+    }
+    .site-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--site-bar-brand-gap);
+      min-height: var(--site-bar-control);
+      font-size: var(--site-bar-brand-font);
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .site-nav-brand-logo {
+      width: var(--site-bar-logo);
+      height: var(--site-bar-logo);
+      object-fit: contain;
+    }
+    .site-nav-desktop {
+      display: flex;
+      margin-left: auto;
+      align-items: center;
+      gap: var(--site-bar-gap);
+    }
+    .site-nav-primary {
+      display: flex;
+      align-items: center;
+      gap: var(--site-bar-item-gap);
+    }
+    .site-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--site-bar-item-gap);
+      padding-left: var(--site-bar-gap);
+      position: relative;
+    }
+    .site-nav-actions::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: var(--site-bar-line);
+      height: var(--site-bar-divider);
+      background: var(--line);
+      transform: translateY(-50%);
+    }
+    .site-nav-link, .site-nav-login, .site-nav-submit, .site-nav-mobile-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--site-bar-control);
+      padding: 0 var(--site-bar-item-pad);
+      border-radius: var(--site-bar-radius);
+      border: 0;
+      background: transparent;
+      font-size: var(--site-bar-font);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .site-nav-link--active { color: var(--ink); font-weight: 750; }
+    .site-nav-submit {
+      color: var(--ink);
+      background: var(--yellow);
+    }
+    .site-nav-mobile-actions { display: none; }
+    .site-nav-mobile-trigger {
+      width: var(--site-bar-control);
+      min-width: var(--site-bar-control);
+      padding: 0;
+    }
+    .site-nav-mobile-trigger-icon {
+      display: grid;
+      gap: 4px;
+      width: 1rem;
+    }
+    .site-nav-mobile-trigger-icon span {
+      display: block;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+    .site-nav-mobile-trigger-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .drawer-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+    }
+    .drawer-layer.open { display: block; }
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      background: rgba(23, 25, 24, 0.35);
+    }
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(20rem, 88vw);
+      height: 100%;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      padding: 1rem 1rem 2rem;
+      overflow: auto;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+    .drawer-kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .drawer-title {
+      margin: 0.15rem 0 0;
+      font-size: 1.15rem;
+    }
+    .drawer-close {
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 1.4rem;
+    }
+    .drawer-label {
+      margin: 1rem 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: 0 0.7rem;
+      border-radius: var(--radius-s);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .drawer-link--active { color: var(--ink); background: rgba(30, 111, 92, 0.08); }
+
+    @media (max-width: 60rem) {
+      .site-nav { --site-bar-control: var(--site-bar-touch-control); }
+      .site-nav-shell {
+        width: calc(100% - var(--site-bar-mobile-gutter) * 2);
+        min-height: var(--site-bar-mobile-height);
+      }
+      .site-nav-brand { font-size: var(--site-bar-mobile-brand-font); }
+      .site-nav-brand-logo {
+        width: var(--site-bar-mobile-logo);
+        height: var(--site-bar-mobile-logo);
+      }
+      .site-nav-desktop { display: none; }
+      .site-nav-mobile-actions { display: flex; margin-left: auto; }
+    }
+
+    main {
+      width: min(52rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.75rem 0 3.5rem;
+    }
+    .eyebrow {
+      margin: 0 0 0.4rem;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(10rem, 14rem) 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 40rem) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .control label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .control select,
+    .control input {
+      min-height: 2.6rem;
+      padding: 0 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-m);
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .day {
+      margin-bottom: 1.5rem;
+      padding: 1.1rem 1.15rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: var(--shadow-s, 0 1px 2px rgba(23, 25, 24, 0.06));
+    }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .day-label {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .day-date {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .item {
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .item:first-of-type { border-top: 0; padding-top: 0; }
+    .item h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .item a.source {
+      display: inline-block;
+      margin-top: 0.45rem;
+      color: var(--blue);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .trends {
+      margin: 0.9rem 0 0;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-m);
+      background: rgba(30, 111, 92, 0.07);
+    }
+    .trends h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.86rem;
+      color: var(--green);
+    }
+    .trends ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+    .empty {
+      padding: 1.4rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-m);
+      color: var(--muted);
+      text-align: center;
+    }
+    footer {
+      width: min(52rem, calc(100% - 2rem));
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+  <link rel="stylesheet" href="./nav.css" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="主导航"><div class="site-nav-shell"><a class="site-nav-brand site-nav-wordmark" href="/" aria-label="4399123 首页"><img class="site-nav-brand-logo" src="/assets/brand/4399123-domain-logo-transparent.png" alt="" width="40" height="40"><span>4399123.com</span></a><div class="site-nav-desktop"><div class="site-nav-primary" aria-label="主要入口"><a class="site-nav-link" href="/">首页</a><a class="site-nav-link" href="/works">游戏</a><a class="site-nav-link" href="/help">帮助中心</a></div><div class="site-nav-actions"><button class="page-share-button" type="button" title="分享此页面" aria-label="分享当前页面" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"></path></svg></button><a class="site-nav-login" href="/login?next=%2Fnews%2F">登入</a><a class="site-nav-submit" href="/vibe-coding/share"> 投稿 </a></div></div><div class="site-nav-mobile-actions"><button class="page-share-button" type="button" title="分享此页面" aria-label="分享当前页面" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"></path></svg></button><button id="menu-open" class="site-nav-mobile-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-mobile-dialog" aria-label="打开导航菜单"><span class="site-nav-mobile-trigger-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="site-nav-mobile-trigger-text">菜单</span></button></div></div></nav>
+
+  <div id="drawer-layer" class="site-nav-drawer-layer" hidden>
+    <button class="site-nav-drawer-backdrop" type="button" tabindex="-1" aria-label="关闭导航菜单" id="menu-backdrop"></button>
+    <section id="site-nav-mobile-dialog" class="site-nav-drawer" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="site-nav-drawer-title">
+      <div class="site-nav-drawer-head">
+        <div>
+          <p class="site-nav-drawer-kicker">4399123</p>
+          <h2 id="site-nav-drawer-title" class="site-nav-drawer-title">导航菜单</h2>
+        </div>
+        <button id="menu-close" class="site-nav-drawer-close" type="button" aria-label="关闭导航菜单"><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="site-nav-drawer-body">
+        <div class="site-nav-drawer-section" aria-labelledby="site-nav-mobile-primary-title">
+          <h3 id="site-nav-mobile-primary-title" class="site-nav-drawer-label">探索</h3>
+          <a class="site-nav-drawer-link site-nav-drawer-link--primary" href="/works">游戏</a>
+          <a class="site-nav-drawer-link site-nav-drawer-link--primary" href="/help">帮助中心</a>
+          
+        </div>
+        
+        <div class="site-nav-drawer-section" aria-labelledby="site-nav-mobile-account-title">
+          <h3 id="site-nav-mobile-account-title" class="site-nav-drawer-label">账户</h3>
+          <a class="site-nav-drawer-link" href="/login?next=%2Fnews%2F">登入</a>
+        </div>
+      </div>
+      <div class="site-nav-drawer-actions site-nav-drawer-actions--single">
+        <a class="site-nav-drawer-submit" href="/vibe-coding/share">投稿作品</a>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <p class="eyebrow">DAILY BRIEF</p>
+    <h1>每日资讯</h1>
+    <p class="lead">X 平台 AI 热点整理。可按日期查看，也可用关键词搜索标题与正文。</p>
+
+    <div class="controls">
+      <div class="control">
+        <label for="date-filter">日期</label>
+        <select id="date-filter">
+          <option value="all">全部日期</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="search-input">搜索</label>
+        <input id="search-input" type="search" placeholder="关键词，例如 OpenAI、Gemini" autocomplete="off" />
+      </div>
+    </div>
+
+    <div id="feed" aria-live="polite"></div>
+  </main>
+
+  <footer>Copyright © 2026 4399123.com · 内容来自每日 AI 热点整理</footer>
+
+  <script src="./data.js?v=20261215"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

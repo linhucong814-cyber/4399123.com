@@ -16,7 +16,7 @@
     <div v-else-if="dashboardError" class="blog-state error-state">{{ dashboardError }}</div>
 
     <div v-else-if="!user" class="auth-panel account-card">
-      <p class="auth-lead">登录后可以查看账号状态、作品审核进度、社区消息和后台入口。</p>
+      <p class="auth-lead">登录后可以查看账号状态、作品审核进度和后台入口。</p>
       <div class="auth-actions">
         <a class="primary-link" href="/login?next=/account">登录</a>
         <a class="secondary-link" href="/register?next=/account">注册</a>
@@ -39,9 +39,7 @@
           <span v-if="user.isAdmin" class="verified">管理员</span>
         </div>
         <div class="account-side-actions">
-          <a class="secondary-link compact-action" :href="publicProfileHref(user)">公开主页</a>
           <a class="secondary-link compact-action" href="/account/settings">账户设置</a>
-          <a class="secondary-link compact-action" href="/community?inbox=1">消息</a>
         </div>
       </aside>
 
@@ -53,14 +51,9 @@
             <p>{{ pendingCount }} 个待处理，{{ approvedCount }} 个已通过</p>
           </article>
           <article class="account-stat-card">
-            <span>消息通知</span>
-            <strong>{{ unreadCount }}</strong>
-            <p>{{ unreadCount ? "有未读消息等待处理" : "当前没有未读消息" }}</p>
-          </article>
-          <article class="account-stat-card">
             <span>账号状态</span>
             <strong>可发布</strong>
-            <p>社区互动和作品提交权限正常</p>
+            <p>作品提交权限正常</p>
           </article>
         </div>
 
@@ -116,33 +109,6 @@
           <p v-else class="inline-state">还没有收藏作品。在作品页点「收藏」后会出现在这里。</p>
         </section>
 
-        <section class="auth-panel account-card">
-          <div class="panel-title-row">
-            <div>
-              <p class="eyebrow">Inbox</p>
-              <h3>消息通知</h3>
-            </div>
-            <a class="secondary-link compact-action" href="/community?inbox=1">查看全部</a>
-          </div>
-
-          <div v-if="notificationsLoading" class="inline-state">正在读取消息...</div>
-          <div v-else-if="notificationsError" class="inline-state error-state">{{ notificationsError }}</div>
-          <div v-else-if="!notifications.length" class="empty-panel compact">
-            <h4>暂无消息</h4>
-            <p>帖子回复、点赞和社区互动提醒会出现在这里。</p>
-          </div>
-          <div v-else class="notification-list">
-            <a v-for="item in notifications.slice(0, 5)" :key="item.id" class="notification-row" :href="item.post?.url || '/community'">
-              <span :class="{ unread: !item.isRead }"></span>
-              <div>
-                <strong>{{ item.title }}</strong>
-                <p>{{ item.body || item.post?.title || "社区通知" }}</p>
-              </div>
-              <time :datetime="item.createdAt">{{ formatDate(item.createdAt) }}</time>
-            </a>
-          </div>
-        </section>
-
         <section v-if="user.isAdmin" class="auth-panel account-card">
           <div class="panel-title-row">
             <div>
@@ -170,7 +136,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { refreshAuth } from "../../services/authState";
-import { getCommunityNotifications } from "../../services/community";
 import { getMyFavoriteWorks, getMyWorks } from "../../services/works";
 import WorkTile from "../works/WorkTile.vue";
 import { setPageSeo } from "../../utils/seo";
@@ -182,18 +147,14 @@ const submissions = ref([]);
 const favoriteWorks = ref([]);
 const submissionsLoading = ref(false);
 const submissionsError = ref("");
-const notifications = ref([]);
-const notificationsLoading = ref(false);
-const notificationsError = ref("");
 
 const userInitial = computed(() => (user.value?.username || "?").slice(0, 1).toUpperCase());
 const pendingCount = computed(() => submissions.value.filter((item) => item.status === "pending" || item.status === "needs_changes").length);
 const approvedCount = computed(() => submissions.value.filter((item) => item.status === "approved").length);
-const unreadCount = computed(() => notifications.value.filter((item) => !item.isRead).length);
 
 setPageSeo({
   title: "用户后台",
-  description: "查看 4399123.com 账号状态、作品审核进度、社区消息和管理入口。",
+  description: "查看 4399123.com 账号状态、作品审核进度和管理入口。",
   path: "/account",
 });
 
@@ -204,7 +165,7 @@ async function loadDashboard() {
   try {
     user.value = await refreshAuth();
     if (user.value) {
-      await Promise.all([loadSubmissions(), loadNotifications()]);
+      await loadSubmissions();
     }
   } catch {
     user.value = null;
@@ -232,19 +193,6 @@ async function loadSubmissions() {
   }
 }
 
-async function loadNotifications() {
-  notificationsLoading.value = true;
-  notificationsError.value = "";
-  try {
-    const data = await getCommunityNotifications();
-    notifications.value = Array.isArray(data.notifications) ? data.notifications : [];
-  } catch (err) {
-    notificationsError.value = err.message || "消息读取失败。";
-  } finally {
-    notificationsLoading.value = false;
-  }
-}
-
 function statusLabel(value) {
   return {
     active: "正常",
@@ -255,10 +203,6 @@ function statusLabel(value) {
     needs_changes: "需修改",
     deleted: "已删除",
   }[value] || value || "暂无";
-}
-
-function publicProfileHref(nextUser) {
-  return nextUser?.id ? `/users/${encodeURIComponent(nextUser.id)}` : "/community";
 }
 
 function formatDate(value) {

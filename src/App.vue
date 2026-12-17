@@ -17,8 +17,6 @@
       <AdminVibeCodingSubmissionsPage v-else-if="isAdminVibeCodingSubmissionsRoute" />
       <DocsPage v-else-if="isDocsRoute" />
       <HelpCenterPage v-else-if="isHelpRoute" />
-      <UserProfilePage v-else-if="isUserProfileRoute" :user-id="userProfileId" />
-      <CommunityPage v-else-if="isCommunityRoute" :post-id="communityPostId" />
       <BlogPage v-else-if="isBlogRoute" :slug="blogSlug" />
       <WorkDetailPage v-else-if="isWorkDetailRoute" :slug="workSlug" />
       <template v-else-if="isWorksRoute || isVibeCodingShowcaseRoute">
@@ -26,7 +24,7 @@
         <section class="works-branch-section" aria-labelledby="works-branch-heading">
           <div class="works-branch-heading">
             <h2 id="works-branch-heading">官方项目与构建日志</h2>
-            <p>原 Vibe Coding 页面内容：社区投稿、官方项目和构建记录。</p>
+            <p>原 Vibe Coding 页面内容：作品投稿、官方项目和构建记录。</p>
           </div>
           <VibeCodingPage
             embedded
@@ -72,8 +70,6 @@ import { workCoverUrl } from "./data/workArtwork";
 import { getApprovedVibeCodingSubmissions, getVibeCodingProjects } from "./services/vibeCoding";
 import { defaultSeo, setPageSeo } from "./utils/seo";
 
-const CommunityPage = defineAsyncComponent(() => import("./components/CommunityPage.vue"));
-const UserProfilePage = defineAsyncComponent(() => import("./components/UserProfilePage.vue"));
 const BlogPage = defineAsyncComponent(() => import("./components/BlogPage.vue"));
 const DocsPage = defineAsyncComponent(() => import("./components/DocsPage.vue"));
 const HelpCenterPage = defineAsyncComponent(() => import("./components/HelpCenterPage.vue"));
@@ -144,13 +140,6 @@ const isAdminVibeCodingSubmissionsRoute = computed(
 );
 const isDocsRoute = computed(() => currentPath.value === "/docs" || currentPath.value === "/docs/");
 const isHelpRoute = computed(() => currentPath.value === "/help" || currentPath.value === "/help/");
-const isUserProfileRoute = computed(() => /^\/users\/[^/]+\/?$/.test(currentPath.value));
-const isCommunityRoute = computed(
-  () =>
-    currentPath.value === "/community" ||
-    currentPath.value === "/community/" ||
-    currentPath.value.startsWith("/community/posts/"),
-);
 const isBlogRoute = computed(
   () => currentPath.value === "/blog" || currentPath.value.startsWith("/blog/"),
 );
@@ -191,28 +180,10 @@ const blogSlug = computed(() => {
 
   return decodeURIComponent(currentPath.value.replace(/^\/blog\/?/, "").replace(/\/$/, ""));
 });
-const communityPostId = computed(() => {
-  if (!currentPath.value.startsWith("/community/posts/")) {
-    return "";
-  }
-
-  return decodeURIComponent(currentPath.value.replace(/^\/community\/posts\/?/, "").replace(/\/$/, ""));
-});
-const userProfileId = computed(() => {
-  if (!currentPath.value.startsWith("/users/")) {
-    return "";
-  }
-
-  return decodeURIComponent(currentPath.value.replace(/^\/users\/?/, "").replace(/\/$/, ""));
-});
 
 function syncPath() {
   redirectLegacyRoutes();
   currentPath.value = window.location.pathname;
-}
-
-function notifyRouteChange() {
-  window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
 }
 
 function focusMainContent() {
@@ -221,7 +192,6 @@ function focusMainContent() {
 
 onMounted(() => {
   window.addEventListener("popstate", syncPath);
-  window.addEventListener("community:navigate", notifyRouteChange);
   if (!isHomeRoute.value) {
     loadVibeCodingProjects();
     loadVibeCodingSubmissions();
@@ -230,7 +200,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener("popstate", syncPath);
-  window.removeEventListener("community:navigate", notifyRouteChange);
 });
 
 async function loadVibeCodingProjects() {
@@ -311,7 +280,7 @@ watchEffect(() => {
     return;
   }
 
-  if (!isBlogRoute.value && !isLoginRoute.value && !isRegisterRoute.value && !isPasswordResetRequestRoute.value && !isPasswordResetConfirmRoute.value && !isVerifyEmailRoute.value && !isAccountRoute.value && !isAccountSettingsRoute.value && !isAdminRoute.value && !isAdminUsersRoute.value && !isAdminContentRoute.value && !isAdminAuditLogRoute.value && !isAdminVibeCodingSubmissionsRoute.value && !isDocsRoute.value && !isHelpRoute.value && !isUserProfileRoute.value && !isCommunityRoute.value && !isVibeCodingShowcaseRoute.value && !isWorksRoute.value && !isWorkDetailRoute.value && !isVibeCodingShareRoute.value) {
+  if (!isBlogRoute.value && !isLoginRoute.value && !isRegisterRoute.value && !isPasswordResetRequestRoute.value && !isPasswordResetConfirmRoute.value && !isVerifyEmailRoute.value && !isAccountRoute.value && !isAccountSettingsRoute.value && !isAdminRoute.value && !isAdminUsersRoute.value && !isAdminContentRoute.value && !isAdminAuditLogRoute.value && !isAdminVibeCodingSubmissionsRoute.value && !isDocsRoute.value && !isHelpRoute.value && !isVibeCodingShowcaseRoute.value && !isWorksRoute.value && !isWorkDetailRoute.value && !isVibeCodingShareRoute.value) {
     setPageSeo({
       title: "404",
       noindex: true,

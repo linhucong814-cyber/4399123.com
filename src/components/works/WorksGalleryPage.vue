@@ -2,8 +2,8 @@
   <section class="works-portal">
     <header class="portal-topbar">
       <div class="portal-brand">
-        <h1>作品</h1>
-        <span>4399123 社区的 Vibe Coding 小游戏、工具与 AI 实验，点开即玩</span>
+        <h1>游戏</h1>
+        <span>4399123 的 Vibe Coding 小游戏、工具与 AI 实验，点开即玩</span>
       </div>
       <form class="portal-search" role="search" @submit.prevent="searchAndJump">
         <label class="sr-only" for="portal-search-input">搜索作品</label>
@@ -242,7 +242,7 @@ const ranking = computed(() => portalWorks.value.slice(0, 10));
 
 setPageSeo({
   title: "作品",
-  description: "浏览 4399123 社区的 Vibe Coding 作品：小游戏、网页工具、AI 应用和可视化实验，按分类、标签筛选，点开即玩。",
+  description: "浏览 4399123 的 Vibe Coding 作品：小游戏、网页工具、AI 应用和可视化实验，按分类、标签筛选，点开即玩。",
   path: "/works",
 });
 

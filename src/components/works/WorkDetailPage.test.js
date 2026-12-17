@@ -135,11 +135,11 @@ describe("作品详情", () => {
     expect(wrapper.text()).toContain("还没有评论");
   });
 
-  it("lists related community posts and links the composer to this work", async () => {
-    works.getWorkPosts.mockResolvedValue({ posts: [{ id: 7, title: "玩后感", url: "/community/posts/7", author: { username: "fan" }, channelLabel: "作品展示", replyCount: 1 }] });
+  it("does not show community posts after the community is closed", async () => {
     await open();
-    expect(wrapper.get(".work-post-row").attributes("href")).toBe("/community/posts/7");
-    expect(wrapper.get(".work-post-new").attributes("href")).toBe("/community?compose=1&work=demo");
+    expect(wrapper.find(".work-post-row").exists()).toBe(false);
+    expect(wrapper.find(".work-post-new").exists()).toBe(false);
+    expect(works.getWorkPosts).not.toHaveBeenCalled();
   });
 
   it("shows admin curation only to staff", async () => {
